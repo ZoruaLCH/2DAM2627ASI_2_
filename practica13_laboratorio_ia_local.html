@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparativa de prompts: plan para correr 10 km</title>
+<style>
+:root{
+  --bg:#f8fafc;
+  --fg:#0f172a;
+  --mut:#475569;
+  --card:#ffffff;
+  --card-alt:#f1f5f9;
+  --bd:#e2e8f0;
+  --ac:#2563eb;
+  --ac-hover:#1d4ed8;
+  --ac-soft:#eff6ff;
+  --ok-bg:#dcfce7;
+  --ok-fg:#166534;
+  --ok-bd:#bbf7d0;
+  --warn-bg:#fef3c7;
+  --warn-fg:#92400e;
+  --warn-bd:#fde68a;
+  --bad-bg:#fee2e2;
+  --bad-fg:#991b1b;
+  --bad-bd:#fecaca;
+  --shadow:0 4px 6px -1px rgba(15,23,42,.06), 0 2px 4px -2px rgba(15,23,42,.04);
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1120;
+    --fg:#f1f5f9;
+    --mut:#94a3b8;
+    --card:#111827;
+    --card-alt:#1e293b;
+    --bd:#334155;
+    --ac:#3b82f6;
+    --ac-hover:#60a5fa;
+    --ac-soft:#172554;
+    --ok-bg:#052e16;
+    --ok-fg:#86efac;
+    --ok-bd:#14532d;
+    --warn-bg:#451a03;
+    --warn-fg:#fcd34d;
+    --warn-bd:#78350f;
+    --bad-bg:#450a0a;
+    --bad-fg:#fca5a5;
+    --bad-bd:#7f1d1d;
+    --shadow:0 4px 6px -1px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1120;
+  --fg:#f1f5f9;
+  --mut:#94a3b8;
+  --card:#111827;
+  --card-alt:#1e293b;
+  --bd:#334155;
+  --ac:#3b82f6;
+  --ac-hover:#60a5fa;
+  --ac-soft:#172554;
+  --ok-bg:#052e16;
+  --ok-fg:#86efac;
+  --ok-bd:#14532d;
+  --warn-bg:#451a03;
+  --warn-fg:#fcd34d;
+  --warn-bd:#78350f;
+  --bad-bg:#450a0a;
+  --bad-fg:#fca5a5;
+  --bad-bd:#7f1d1d;
+  --shadow:0 4px 6px -1px rgba(0,0,0,.35);
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:4.5rem;
+  -webkit-text-size-adjust:100%;
+}
+*,*:before,*:after{box-sizing:inherit}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:clamp(.95rem, 1vw + .75rem, 1.05rem)/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+header{
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);
+  color:#fff;
+  padding:calc(2.6rem + env(safe-area-inset-top,0px)) clamp(1rem,4vw,2rem) clamp(1.6rem,4vw,2.3rem);
+  text-align:center;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+header h1{
+  margin:0 0 .5rem;
+  font-size:clamp(1.35rem,4.5vw,2.35rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.2;
+  max-width:26ch;
+}
+header p{
+  margin:0;
+  opacity:.92;
+  font-size:clamp(.92rem,2vw,1.08rem);
+  font-weight:500;
+}
+.theme-btn{
+  position:absolute;
+  top:calc(.85rem + env(safe-area-inset-top,0px));
+  right:clamp(.85rem,3vw,1.5rem);
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:99px;
+  padding:.42rem .85rem;
+  font-size:.82rem;
+  font-weight:600;
+  cursor:pointer;
+  min-height:36px;
+  backdrop-filter:blur(4px);
+  transition:background .15s ease;
+}
+.theme-btn:hover{background:rgba(255,255,255,.28)}
+
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  justify-content:center;
+  padding:.65rem clamp(.75rem,3vw,1.25rem);
+  border-bottom:1px solid var(--bd);
+  position:sticky;
+  top:0;
+  background:var(--card);
+  z-index:20;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+nav a{
+  color:var(--fg);
+  text-decoration:none;
+  font-size:clamp(.8rem,1.8vw,.9rem);
+  font-weight:700;
+  padding:.45rem .85rem;
+  border-radius:99px;
+  border:1px solid var(--bd);
+  background:var(--card-alt);
+  white-space:nowrap;
+  min-height:36px;
+  display:inline-flex;
+  align-items:center;
+  transition:all .15s ease;
+}
+nav a:hover,nav a:focus-visible{
+  border-color:var(--ac);
+  color:var(--ac);
+  background:var(--ac-soft);
+}
+
+main{
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+  padding:clamp(.85rem,3vw,1.5rem) clamp(.85rem,3.5vw,1.75rem) 3.5rem;
+}
+section{margin-top:clamp(2rem,5vw,3rem)}
+h2{
+  font-size:clamp(1.2rem,3.2vw,1.55rem);
+  margin:0 0 .35rem;
+  font-weight:800;
+  letter-spacing:-.01em;
+  border-bottom:3px solid var(--ac);
+  padding-bottom:.4rem;
+  line-height:1.25;
+}
+.lead{
+  color:var(--mut);
+  margin:.35rem 0 1.2rem;
+  font-size:clamp(.9rem,1.8vw,1rem);
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-left:5px solid var(--ac);
+  border-radius:10px;
+  padding:clamp(.9rem,2.5vw,1.3rem);
+  margin:1rem 0;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.card--check{
+  border-left-color:#059669;
+}
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin-bottom:.5rem;
+}
+.tag{
+  display:inline-block;
+  font-size:.73rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--ac);
+  background:var(--ac-soft);
+  padding:.22rem .6rem;
+  border-radius:6px;
+}
+.tag--mut{
+  color:var(--mut);
+  background:var(--card-alt);
+}
+.tag--ok{
+  color:var(--ok-fg);
+  background:var(--ok-bg);
+}
+.copy-btn{
+  background:var(--card-alt);
+  color:var(--fg);
+  border:1px solid var(--bd);
+  border-radius:6px;
+  padding:.25rem .65rem;
+  font-size:.78rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.copy-btn:hover{
+  border-color:var(--ac);
+  color:var(--ac);
+  background:var(--ac-soft);
+}
+pre{
+  white-space:pre-wrap;
+  word-wrap:break-word;
+  overflow-wrap:anywhere;
+  font:clamp(.82rem,1.6vw,.9rem)/1.6 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  margin:.5rem 0 0;
+  background:var(--card-alt);
+  padding:clamp(.75rem,2vw,1rem);
+  border-radius:8px;
+  border:1px solid var(--bd);
+  color:var(--fg);
+}
+details summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--ac);
+  font-size:.9rem;
+  user-select:none;
+  padding:.3rem 0;
+}
+
+.answer-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:clamp(.85rem,2vw,1.15rem);
+  margin-top:1.2rem;
+}
+.answer-card{
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-top:4px solid var(--ac);
+  border-radius:12px;
+  padding:clamp(1rem,2.5vw,1.25rem);
+  box-shadow:var(--shadow);
+  min-width:0;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.answer-card--anexo{
+  border-top-color:var(--mut);
+}
+.answer-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 20px -5px rgba(0,0,0,.12);
+}
+.answer-card h3{
+  margin:0;
+  font-size:1.05rem;
+  line-height:1.35;
+}
+.answer-card p{
+  margin:0;
+  font-size:.9rem;
+  color:var(--mut);
+}
+.answer-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  width:100%;
+  min-height:44px;
+  margin-top:auto;
+  padding:.65rem .95rem;
+  border-radius:8px;
+  background:var(--ac);
+  color:#fff;
+  text-decoration:none;
+  font-size:.9rem;
+  font-weight:700;
+  text-align:center;
+  transition:background .15s ease;
+}
+.answer-link:hover{background:var(--ac-hover)}
+.answer-link--secondary{background:var(--mut)}
+.answer-link--secondary:hover{background:#334155}
+.answer-link::after{content:"↗";font-size:1rem}
+
+.scroll{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border-radius:10px;
+  border:1px solid var(--bd);
+  box-shadow:var(--shadow);
+  background:var(--card);
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  font-size:clamp(.84rem,1.6vw,.93rem);
+  min-width:580px;
+}
+th{
+  background:var(--ac);
+  color:#fff;
+  text-align:left;
+  font-weight:700;
+  padding:.75rem .85rem;
+}
+td{
+  border-top:1px solid var(--bd);
+  padding:.7rem .85rem;
+  vertical-align:top;
+}
+tbody tr:nth-child(even){background:var(--card-alt)}
+td.num,th.num{text-align:center}
+.total-cell{
+  font-weight:800;
+  font-size:1.05rem;
+  color:var(--ac);
+}
+.notes-list{
+  margin:.6rem 0 0;
+  padding-left:1.2rem;
+  font-size:.9rem;
+  color:var(--mut);
+}
+.notes-list li{margin-bottom:.35rem}
+
+.badge{
+  display:inline-block;
+  padding:.22rem .6rem;
+  border-radius:99px;
+  font-size:.78rem;
+  font-weight:700;
+  border:1px solid transparent;
+  margin-bottom:.35rem;
+}
+.badge-ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.badge-warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.badge-bad{background:var(--bad-bg);color:var(--bad-fg);border-color:var(--bad-bd)}
+.source-link{
+  color:var(--ac);
+  font-weight:600;
+  text-decoration:none;
+  word-break:break-word;
+}
+.source-link:hover{text-decoration:underline}
+
+.conclusion-box{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-left:5px solid var(--ac);
+  border-radius:10px;
+  padding:clamp(1rem,3vw,1.45rem);
+  box-shadow:var(--shadow);
+  font-size:clamp(.95rem,1.9vw,1.04rem);
+  line-height:1.7;
+}
+.word-counter{
+  display:inline-block;
+  margin-top:.65rem;
+  font-size:.82rem;
+  font-weight:700;
+  padding:.28rem .75rem;
+  border-radius:99px;
+  background:var(--ok-bg);
+  color:var(--ok-fg);
+  border:1px solid var(--ok-bd);
+}
+
+footer{
+  text-align:center;
+  color:var(--mut);
+  font-size:.86rem;
+  padding:1.75rem 1rem calc(1.75rem + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--bd);
+  margin-top:3rem;
+}
+
+@media (max-width: 680px){
+  header{
+    padding-top:calc(3.4rem + env(safe-area-inset-top,0px));
+  }
+  .theme-btn{
+    top:calc(.7rem + env(safe-area-inset-top,0px));
+    right:.75rem;
+    padding:.35rem .75rem;
+    font-size:.78rem;
+  }
+  nav{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    justify-content:flex-start;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+
+  .scroll{
+    overflow-x:visible;
+    border:none;
+    background:transparent;
+    box-shadow:none;
+  }
+  table.responsive-table,
+  table.responsive-table thead,
+  table.responsive-table tbody,
+  table.responsive-table tr,
+  table.responsive-table td{
+    display:block;
+    width:100%;
+    min-width:0;
+  }
+  table.responsive-table thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+  }
+  table.responsive-table tbody tr{
+    background:var(--card) !important;
+    border:1px solid var(--bd);
+    border-left:4px solid var(--ac);
+    border-radius:10px;
+    margin-bottom:.95rem;
+    padding:.45rem .85rem;
+    box-shadow:var(--shadow);
+  }
+  table.responsive-table td{
+    border-top:1px solid var(--bd);
+    padding:.55rem 0;
+    text-align:left !important;
+    display:flex;
+    flex-direction:column;
+    gap:.2rem;
+  }
+  table.responsive-table td:first-child{
+    border-top:none;
+    font-size:1rem;
+    padding-bottom:.65rem;
+  }
+  table.responsive-table td::before{
+    content:attr(data-label);
+    font-size:.73rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--mut);
+  }
+  table.responsive-table td:first-child::before{
+    display:none;
+  }
+  table.responsive-table td.score-row{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    gap:.75rem;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .answer-card,.answer-link,nav a,.theme-btn,.copy-btn{transition:none}
+  .answer-card:hover{transform:none}
+}
+
+/* ===== PORTADA ===== */
+.cover{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(2rem + env(safe-area-inset-top,0px)) clamp(1rem,4vw,2rem) calc(2rem + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);
+  color:#fff;
+  text-align:center;
+}
+.cover-inner{width:100%;max-width:640px}
+.cover-kicker{
+  margin:0 0 .75rem;
+  font-size:.85rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  opacity:.85;
+}
+.cover h1{
+  margin:0 0 .6rem;
+  font-size:clamp(1.7rem,6vw,2.9rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+.cover-sub{
+  margin:0 auto 2rem;
+  max-width:36ch;
+  opacity:.92;
+  font-size:clamp(1rem,2.4vw,1.15rem);
+}
+.cover-data{
+  margin:0 0 2rem;
+  padding:0;
+  display:grid;
+  gap:.6rem;
+  text-align:left;
+}
+.cover-data div{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1rem;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:10px;
+  padding:.8rem 1rem;
+}
+.cover-data dt{
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  opacity:.85;
+}
+.cover-data dd{
+  margin:0;
+  font-size:clamp(1rem,2.6vw,1.2rem);
+  font-weight:700;
+  text-align:right;
+}
+.cover-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:.65rem 1.4rem;
+  border-radius:99px;
+  background:#fff;
+  color:#1e3a8a;
+  font-weight:800;
+  text-decoration:none;
+  transition:transform .15s ease;
+}
+.cover-btn:hover{transform:translateY(-2px)}
+
+/* ===== NAV con botón de tema ===== */
+.theme-btn--nav{
+  position:static;
+  margin-left:auto;
+  background:var(--card-alt);
+  color:var(--fg);
+  border:1px solid var(--bd);
+  backdrop-filter:none;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.theme-btn--nav:hover{background:var(--ac-soft);color:var(--ac);border-color:var(--ac)}
+
+/* ===== BLOQUES PROMPT + RESPUESTA + EVALUACIÓN ===== */
+.eval-card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-top:4px solid var(--ac);
+  border-radius:12px;
+  padding:clamp(1rem,2.5vw,1.4rem);
+  margin:1.4rem 0;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.eval-card--anexo{border-top-color:var(--mut)}
+.eval-card h3{
+  margin:.35rem 0 .2rem;
+  font-size:clamp(1.05rem,2.6vw,1.25rem);
+  line-height:1.3;
+}
+.eval-card .desc{
+  margin:0 0 .9rem;
+  color:var(--mut);
+  font-size:.92rem;
+}
+.score-pill{
+  display:inline-block;
+  font-size:.85rem;
+  font-weight:800;
+  padding:.25rem .75rem;
+  border-radius:99px;
+  background:var(--ac-soft);
+  color:var(--ac);
+  border:1px solid var(--bd);
+  white-space:nowrap;
+}
+.field-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin:1rem 0 0;
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.eval-card .answer-link{
+  width:auto;
+  margin-top:1rem;
+  display:inline-flex;
+}
+.verdict{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:.9rem;
+  margin-top:1.2rem;
+}
+.verdict-box{
+  border-radius:10px;
+  padding:.85rem 1rem;
+  border:1px solid transparent;
+  min-width:0;
+}
+.verdict-box h4{
+  margin:0 0 .45rem;
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.verdict-box ul{
+  margin:0;
+  padding-left:1.1rem;
+  font-size:.9rem;
+}
+.verdict-box li{margin-bottom:.3rem}
+.verdict-ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.verdict-bad{background:var(--bad-bg);color:var(--bad-fg);border-color:var(--bad-bd)}
+.verdict-limit{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.table-note{
+  margin:.7rem 0 0;
+  font-size:.85rem;
+  color:var(--mut);
+}
+.row-link{color:var(--fg);text-decoration:none;border-bottom:1px dashed var(--mut)}
+.row-link:hover{color:var(--ac);border-color:var(--ac)}
+
+@media (max-width:680px){
+  .cover-data div{flex-direction:column;gap:.15rem;align-items:flex-start}
+  .cover-data dd{text-align:left}
+}
+@media print{
+  .cover{break-after:page;min-height:auto;height:100vh}
+  nav,.copy-btn,.theme-btn{display:none}
+  .eval-card,.card{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){
+  .cover-btn{transition:none}
+  .cover-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="cover" id="portada" aria-label="Portada">
+  <div class="cover-inner">
+    <p class="cover-kicker">Práctica 13 · El laboratorio de prompts</p>
+    <h1>Comparativa de prompts: plan de 8 semanas para correr 10 km</h1>
+    <p class="cover-sub">Cómo mejora una respuesta al mejorar el prompt, y cómo comprobar lo que dice una IA.</p>
+    <dl class="cover-data">
+      <div><dt>Nombre del alumno</dt><dd>Aron Estalayo</dd></div>
+      <div><dt>Grupo realizado</dt><dd>2</dd></div>
+      <div><dt>Asignatura</dt><dd>ASI</dd></div>
+      <div><dt>Curso</dt><dd>2 DAM</dd></div>
+    </dl>
+    <a class="cover-btn" href="#prompts">Ver el trabajo ↓</a>
+  </div>
+</section>
+
+<nav aria-label="Navegación de secciones">
+  <a href="#prompts">1. Prompts y respuestas</a>
+  <a href="#tabla">2. Puntuaciones</a>
+  <a href="#verificacion">3. Verificación</a>
+  <a href="#conclusion">4. Conclusión</a>
+  <button class="theme-btn theme-btn--nav" id="themeToggle" type="button" aria-label="Cambiar tema">🌓 Cambiar tema</button>
+</nav>
+
+<main>
+
+  <!-- 1. PROMPTS + ENLACES A LAS RESPUESTAS + EVALUACIÓN -->
+  <section id="prompts">
+    <h2>1. Prompts, respuestas y evaluación</h2>
+    <p class="lead">Escenario del Grupo 2: plan de entrenamiento de 8 semanas para correr 10 km, para alguien que nunca ha corrido, con solo tres días por semana y ninguna sesión de más de 45 minutos. Cada bloque reúne el prompt, el enlace a la conversación con la IA y lo que dice bien y mal la respuesta.</p>
+
+    <!-- Respuesta 1 -->
+    <article class="eval-card" id="resp1">
+      <div class="card-header">
+        <span class="tag">Respuesta 1 · Prompt débil</span>
+        <span class="score-pill" data-score="0"></span>
+      </div>
+      <h3>Gemini · Prompt 1</h3>
+      <p class="desc">Gemini (versión «Hydrogen»). Plan genérico inicial, con una repregunta posterior para adaptarlo a una lesión de rodilla (comprobación del Grupo 2).</p>
+
+      <div class="field-label"><span>Prompt utilizado</span><button class="copy-btn" type="button" data-copy="p1">Copiar prompt</button></div>
+      <pre id="p1">Plan de entrenamiento de 8 semanas para correr 10 km, para alguien que nunca ha corrido. Solo tres días por semana y ninguna sesión de más de 45 minutos.</pre>
+
+      <a class="answer-link" href="https://share.gemini.google/CWlEqeZ2RFf4" target="_blank" rel="noopener noreferrer">Ver conversación en Gemini</a>
+
+      <div class="verdict">
+        <div class="verdict-box verdict-ok">
+          <h4>✔ Qué dice bien</h4>
+          <ul>
+            <li>Respeta los tres días por semana, deja al menos un día de descanso entre sesiones y casi todas las sesiones quedan por debajo de 45 minutos.</li>
+            <li>Es honesto con la meta: avisa de que 10 km a 6:30–7:00 min/km son 65–70 minutos y propone alternativas (por ejemplo, 40 minutos de carrera continua).</li>
+            <li>Añade consejos útiles: ritmo conversacional, fuerza en días libres y calzado.</li>
+            <li>Al repreguntarle por la rodilla, lo adaptó con prudencia: caminar 30 minutos sin dolor antes de empezar, semáforo del dolor (2–3/10), evitar las bajadas, dos días de fuerza y una tabla de 8 semanas con las sumas correctas. Además cita por su cuenta a Oxford University Hospitals y a Ohio State.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-bad">
+          <h4>✘ Qué dice mal (errores suyos)</h4>
+          <ul>
+            <li>Las sumas de la semana 1 están mal: sus tres sesiones dan 33, 27 y 40 minutos y él pone ~29, ~23 y ~35.</li>
+            <li>La sesión 3 de la semana 6 se corrige a sí misma dos veces («~48 → ~43») y ninguna de las dos cuentas cuadra (salen 45 y 41 minutos).</li>
+            <li>La sesión 3 de la semana 8 pide completar los 10 km (65–70 minutos a su propio ritmo), por encima del tope de 45; ofrece una alternativa, pero solo en una nota.</li>
+            <li>Plantea como objetivo realista completar los 10 km «de forma continua o con pausas mínimas» en 8 semanas desde cero, algo que su propia adaptación a la rodilla desmiente al bajar la meta a 6–7 km.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-limit">
+          <h4>⚠ Limitaciones del prompt (datos que no le dimos)</h4>
+          <ul>
+            <li>No le dimos datos personales (peso, edad, rodilla), así que solo pudo hacer un plan genérico.</li>
+            <li>No pedimos un formato detallado (horario, cómo realizarlo, nutrición, fuente sanitaria), por eso no lo incluyó; lo añadimos después en el prompt 2.</li>
+            <li>Le pedimos 10 km, 8 semanas y 45 minutos por sesión a la vez: tres condiciones difíciles de cumplir juntas.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Respuesta 2 -->
+    <article class="eval-card" id="resp2">
+      <div class="card-header">
+        <span class="tag">Respuesta 2 · Prompt estructurado (Rol, Tarea, Formato, Restricciones)</span>
+        <span class="score-pill" data-score="1"></span>
+      </div>
+      <h3>Gemini · Prompt 2</h3>
+      <p class="desc">Gemini. Incluye calendario, dieta de menos de 100 €/semana, fuentes sanitarias y adaptación inicial a la rodilla.</p>
+
+      <div class="field-label"><span>Prompt utilizado</span><button class="copy-btn" type="button" data-copy="p2">Copiar prompt</button></div>
+      <pre id="p2"><b>Rol:</b> actúa como entrenador personal. <b>Tarea:</b> Crea un plan de entrenamiento de 8 semanas para correr 10 km, para alguien que nunca ha corrido. <b>Formato:</b> Muéstrame un formato estilo calendario semanal que me indiques el entrenamiento. Con toda la información necesaria para la realización del entrenamiento como (El horario, las actividades, como realizarlo, un plan de nutrición), y un apartado con fuente sanitaria fiable si sus recomendaciones son prudentes. <b>Restricciones:</b> Tiene que ser solo tres días por semana y ninguna sesión de más de 45 minutos. Que se adapte a alguien con una lesión de rodilla. Para una persona que mide 1.60 y pesa alrededor de 90 KG, que no pase el precio de la compra de 100 euros semanales.</pre>
+
+      <a class="answer-link" href="https://share.gemini.google/TKlVMYgHY5qE" target="_blank" rel="noopener noreferrer">Ver conversación en Gemini</a>
+
+      <div class="verdict">
+        <div class="verdict-box verdict-ok">
+          <h4>✔ Qué dice bien</h4>
+          <ul>
+            <li>Sigue el formato pedido: horario orientativo, cómo hacer cada ejercicio, calendario de 8 semanas, plan de nutrición y apartado de fuentes sanitarias.</li>
+            <li>La cesta semanal con precios por producto sale muy por debajo de 100 € (la estima en 55–75 €).</li>
+            <li>Avisa desde el principio de que 10 km en 8 semanas con 1,60 m, 90 kg y lesión de rodilla exige «prudencia extrema», pide validación médica y propone alargar el plan 2–4 semanas si hace falta.</li>
+            <li>Respeta los tres días y el tope de 45 minutos, y casi todas las sumas de minutos cuadran.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-bad">
+          <h4>✘ Qué dice mal (errores suyos)</h4>
+          <ul>
+            <li>Semana 4, día 1: indica 42 minutos, pero 5 + 4 × 6 + 8 suma 37.</li>
+            <li>Rotula la semana 8 como «meta de 45 min (10 km de distancia total)», pero esa sesión solo tiene 24 minutos de trote (unos 3–4 km), así que no llega a 10 km.</li>
+            <li>Las partidas de la cesta suman unos 44–57 €, por debajo de los 55–75 € que da como total (en cualquier caso, bajo 100 €).</li>
+            <li>Del estudio del BJSM dice que los aumentos bruscos de carga elevan el riesgo «en principiantes», pero el estudio es de corredores en general. Además cita la OMS, el NHS y el BJSM sin enlaces.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-limit">
+          <h4>⚠ Limitaciones del prompt (datos que no le dimos)</h4>
+          <ul>
+            <li>Todavía no le habíamos dado la edad ni el descanso (sueño, estrés), por eso no pudo tenerlos en cuenta.</li>
+            <li>Le pedimos llegar a 10 km sin pasar de 45 minutos por sesión, dos condiciones difíciles de combinar para un principiante: la tensión viene de nuestro prompt.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Petición de meta-prompt -->
+    <article class="eval-card eval-card--anexo" id="metaprompt">
+      <div class="card-header">
+        <span class="tag tag--mut">Paso previo · Petición de meta-prompt</span>
+      </div>
+      <h3>Gemini · Prompt 3: creación del meta-prompt</h3>
+      <p class="desc">Conversación donde el asistente nos hizo las preguntas clave sobre perfil, horarios, equipamiento y descanso para redactar el prompt final. Esta conversación no se puntúa: sirve para obtener el prompt 4.</p>
+
+      <div class="field-label"><span>Prompt utilizado</span><button class="copy-btn" type="button" data-copy="p3">Copiar prompt</button></div>
+      <pre id="p3">Actúa como un ingeniero de prompts experto. Queremos diseñar el mejor prompt posible para pedirle a una IA un plan de entrenamiento de 8 semanas para llegar a correr 10 km desde cero, entrenando solo 3 días por semana y con sesiones de máximo 45 minutos. El perfil es una persona con sobrepeso (1,60 m y 90 kg) y antecedentes de lesión de rodilla. Haznos primero las preguntas clave que necesites saber sobre el perfil, horarios, equipamiento y descanso para redactar después un prompt completo, detallado y seguro.</pre>
+
+      <a class="answer-link answer-link--secondary" href="https://share.gemini.google/PnfOVJXg0K1k" target="_blank" rel="noopener noreferrer">Ver creación del meta-prompt</a>
+
+      <div class="field-label"><span>Prompt 4 · El que nos escribió el asistente</span><button class="copy-btn" type="button" data-copy="p4">Copiar prompt</button></div>
+      <details id="prompt4" open>
+        <summary>Mostrar / ocultar el prompt final generado (ejecutado en Gemini y en ChatGPT-6-Luna)</summary>
+        <pre id="p4">Actúa como un entrenador personal y especialista en iniciación a la carrera con enfoque en prevención de lesiones y recuperación. Crea un plan de ejercicio de 8 semanas para una persona de 54 años, 1,60 m y 90 kg, sin experiencia previa de entrenamiento, con el objetivo principal de llegar a correr 10 km entrenando 3 días a la semana (lunes, sábado y domingo por la mañana) al aire libre, con sesiones de menos de 45 minutos (incluyendo calentamiento y enfriamiento).
+
+Contexto y restricciones clave:
+- Condición y base: Inactividad previa y sin historial de entrenamiento.
+- Lesión: Antecedente de lesión de rodilla; el resto de salud está bien. Prioriza una progresión muy cauta, superficies amables (como tierra compacta o parque llano si es posible) y control del impacto articular.
+- Horario: Lunes, sábado y domingo por la mañana. Ninguna sesión puede superar los 45 minutos totales.
+- Equipamiento: Cuenta con zapatillas deportivas básicas y nada más.
+- Descanso y estrés: Sueño muy afectado (ronquidos en casa y alteraciones nocturnas/estrés familiar). Ajusta el volumen y la exigencia para no acumular fatiga excesiva ni sobrecargas.
+- Meta: Correr 10 km como objetivo principal, priorizando completarlo con seguridad y buenas sensaciones por encima de marcas o ritmos exigentes.
+
+Requisitos de la respuesta:
+1. Diseña un plan detallado de 8 semanas (lunes, sábado y domingo) con tiempos exactos por sesión (siempre bajo 45 minutos), indicando calentamiento, bloques de caminata rápida/trote suave o carrera continua y vuelta a la calma.
+2. Explica cómo adaptar la progresión si la rodilla molesta o si el cansancio por falta de sueño es alto (cuándo repetir semana o bajar intensidad).
+3. Incluye pautas sencillas de técnica de zancada suave, elección de terreno al aire libre y señales de alerta para parar y consultar con un profesional sanitario.</pre>
+      </details>
+    </article>
+
+    <!-- Respuesta 3 -->
+    <article class="eval-card" id="resp3">
+      <div class="card-header">
+        <span class="tag">Respuesta 3 · Prompt 4 (meta-prompt)</span>
+        <span class="score-pill" data-score="2"></span>
+      </div>
+      <h3>Gemini · Prompt 4</h3>
+      <p class="desc">Plan hiperpersonalizado con gestión de fatiga por falta de sueño, edad, peso y prevención articular.</p>
+
+      <a class="answer-link" href="https://share.gemini.google/g2uCU38lpi5Y" target="_blank" rel="noopener noreferrer">Ver conversación en Gemini</a>
+
+      <div class="verdict">
+        <div class="verdict-box verdict-ok">
+          <h4>✔ Qué dice bien</h4>
+          <ul>
+            <li>Máxima personalización: 54 años, 90 kg, sueño alterado, terreno y zapatillas básicas, y los días lunes, sábado y domingo.</li>
+            <li>Todas las sumas de la tabla cuadran (sesiones de 22 a 44 minutos, siempre por debajo de 45).</li>
+            <li>Cumple los tres puntos pedidos: reglas de rodilla en tres niveles, regla del sueño y el estrés (cuándo repetir semana o bajar intensidad), y técnica, terreno y señales de alerta, incluidas las de corazón y respiración.</li>
+            <li>Es claro con la meta: reconoce que 10 km seguidos a paso lento pueden exigir 65–80 minutos y ofrece alternativas. Termina preguntando por el tipo de lesión de rodilla.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-bad">
+          <h4>✘ Qué dice mal (errores suyos)</h4>
+          <ul>
+            <li>Dice que todas las sesiones duran entre 24 y 44 minutos, pero la semana 1 baja hasta 22.</li>
+            <li>Titula la semana 8 «Consolidación y meta 10 km», aunque su bloque más largo es de 34 minutos de trote (unos 5 km a ritmo suave); lo aclara en una nota, pero el título confunde.</li>
+            <li>Permite seguir entrenando con molestia de hasta 3/10, algo más permisivo que otras guías clínicas de retorno a la carrera, que fijan 2/10.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-limit">
+          <h4>⚠ Limitaciones del prompt (datos que no le dimos)</h4>
+          <ul>
+            <li>Le pedimos 10 km con sesiones de menos de 45 minutos, lo que exigiría unos 4:30 min/km, inviable para un principiante seguro. Esa incompatibilidad viene de las dos condiciones que le dimos y por eso no llega a 10 km en el plan.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Respuesta 4 -->
+    <article class="eval-card" id="resp4">
+      <div class="card-header">
+        <span class="tag">Respuesta 4 · Prompt 4 en otro asistente</span>
+        <span class="score-pill" data-score="3"></span>
+      </div>
+      <h3>ChatGPT-6-Luna · Prompt 4</h3>
+      <p class="desc">El mismo <a class="row-link" href="#prompt4">prompt 4</a> probado en un segundo asistente en la nube para comparar rigor, tiempos y advertencias.</p>
+
+      <a class="answer-link" href="https://chatgpt.com/share/6b200a98-d680-83eb-84c6-1d11bd2d913a" target="_blank" rel="noopener noreferrer">Ver conversación en ChatGPT</a>
+
+      <div class="verdict">
+        <div class="verdict-box verdict-ok">
+          <h4>✔ Qué dice bien</h4>
+          <ul>
+            <li>Es la más prudente con la meta: avisa de que pasar de no entrenar a 10 km en 8 semanas «no es un objetivo prudente» y trata las 8 semanas como una primera fase, con un calendario orientativo (semanas 9–12, 13–16 y 17 en adelante).</li>
+            <li>Todas las sumas de la tabla cuadran y ninguna sesión pasa de 40 minutos.</li>
+            <li>Personaliza con los 54 años, 90 kg, la rodilla y el sueño, y recomienda comentar con el médico los ronquidos por si hubiera apnea del sueño.</li>
+            <li>Incluye tabla de qué hacer si molesta la rodilla, técnica, terreno, equipamiento y señales de alerta con el 112.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-bad">
+          <h4>✘ Qué dice mal (errores suyos)</h4>
+          <ul>
+            <li>No da una regla concreta para el cansancio por falta de sueño (el prompt pedía cuándo repetir semana o bajar intensidad); solo lo menciona como recomendación general. Por eso pierde 1 punto en «Formato pedido».</li>
+            <li>Solo hay trote en dos de los tres días: el domingo es siempre caminata suave.</li>
+          </ul>
+        </div>
+        <div class="verdict-box verdict-limit">
+          <h4>⚠ Limitaciones del prompt (datos que no le dimos)</h4>
+          <ul>
+            <li>Le pedimos 10 km en menos de 45 minutos por sesión, así que decidió no prometerlo: tras 8 semanas el plan solo acumula 21 minutos de trote y deja los 10 km para la semana 17 o más tarde. Es prudente, pero no cumple el objetivo del prompt.</li>
+            <li>Recibió el mismo prompt 4, sin más datos que los que le dimos.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 2. TABLA DE PUNTUACIONES -->
+  <section id="tabla">
+    <h2>2. Tabla de puntuaciones y criterios</h2>
+    <p class="lead">Rúbrica propia con cuatro criterios puntuados de 1 a 5 según el análisis de las conversaciones y nuestro documento de verificación. El detalle de cada nota está en la evaluación de cada respuesta (sección 1).</p>
+    <div class="scroll">
+      <table id="tbl" class="responsive-table"></table>
+    </div>
+    <p class="table-note">«Cifras coherentes» se puntúa según si las sumas de minutos y las distancias cuadran, como en el ejemplo de la práctica. Parte de los puntos perdidos se debe a limitaciones de nuestros prompts (datos que no les dimos o condiciones difíciles de combinar), no solo a errores de las IA.</p>
+  </section>
+
+  <!-- 3. VERIFICACIÓN CON FUENTES -->
+  <section id="verificacion">
+    <h2>3. Verificación con fuentes y comprobación del grupo</h2>
+    <p class="lead">Contraste de las afirmaciones médicas y deportivas de las IA frente a organismos sanitarios oficiales y comprobación específica del Grupo 2.</p>
+
+    <div class="card card--check">
+      <div class="card-header">
+        <span class="tag tag--ok">Comprobación especial · Grupo 2 (Lesión de rodilla)</span>
+      </div>
+      <p style="margin:0">
+        Tras obtener el plan inicial con el Prompt 1, pedimos al asistente que lo adaptase a alguien con <strong>lesión de rodilla</strong>. El asistente exigió <strong>caminar 30 minutos sin dolor ni inflamación antes de empezar</strong>, introdujo el <strong>semáforo del dolor (parar o repetir semana si supera 2–3/10, hay punzada o más molestia al día siguiente)</strong>, recomendó superficies regulares y menos duras que el asfalto, evitar las bajadas, <strong>dos días de fuerza de 15–20 minutos</strong> y <strong>bajó la meta a ~6–7 km en 45 minutos</strong>, dejando los 10 km para una salida posterior o 2–4 semanas más. Citó por su cuenta a Oxford University Hospitals y a Ohio State. Al contrastarlo con la guía de Oxford (OxSport) <strong>coinciden</strong> poder caminar rápido 30 minutos sin dolor antes de trotar, correr en días alternos y volver un nivel atrás si aparece dolor; la guía de Ohio State (PDF) la citamos como segunda fuente para el mismo criterio. <strong>Matices:</strong> el umbral de 2–3/10 es algo más permisivo que otras guías de retorno a la carrera, que aceptan como máximo 2/10, y en la tabla adaptada la semana 8 solo tiene 34 minutos de trote (unos 5 km a 6:30–7:00 min/km), así que los 6–7 km solo se alcanzarían corriendo los 45 minutos completos. En conjunto, las recomendaciones son prudentes en lo esencial, pero conviene quedarse en ≤2/10 de dolor.
+      </p>
+    </div>
+
+    <div class="scroll">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>Afirmación de la IA</th>
+            <th>Fuente citada</th>
+            <th>Comprobación del grupo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Afirmación de la IA">Los adultos necesitan entre 150 y 300 minutos semanales de actividad aeróbica moderada y fortalecimiento muscular dos o más días por semana.</td>
+            <td data-label="Fuente citada">
+              <strong>Organización Mundial de la Salud (OMS)</strong><br>
+              <a class="source-link" href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">Directrices sobre actividad física (OMS)</a>
+            </td>
+            <td data-label="Comprobación del grupo">
+              <span class="badge badge-ok">✔ Verificado</span><br>
+              Coincide con las directrices oficiales de la OMS para adultos (18-64 años), aunque nuestro plan solo suma ≤135 min/semana al limitarse a 3 sesiones de 45 min.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Afirmación de la IA">Alternar caminata y trote en 3 días semanales con descanso intermedio es un método válido para empezar desde cero.</td>
+            <td data-label="Fuente citada">
+              <strong>NHS Better Health (Reino Unido)</strong><br>
+              <a class="source-link" href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/" target="_blank" rel="noopener noreferrer">Programa oficial Couch to 5K (NHS)</a>
+            </td>
+            <td data-label="Comprobación del grupo">
+              <span class="badge badge-warn">⚠ Verificado con matices</span><br>
+              El método caminar-correr 3 días/semana es oficial del NHS, pero está diseñado para alcanzar <strong>5 km en 9 semanas</strong> (30 min de carrera), no 10 km en 8 semanas con sobrepeso y lesión previa.
+            </td>
+          </tr>
+          <tr>
+            <td data-label="Afirmación de la IA">Los incrementos bruscos de carga aumentan el riesgo de lesión en principiantes, mientras que el entrenamiento de fuerza y la progresión gradual ayudan a proteger las articulaciones.</td>
+            <td data-label="Fuente citada">
+              <strong>British Journal of Sports Medicine (BJSM, 2025)</strong><br>
+              <a class="source-link" href="https://bjsm.bmj.com/content/59/17/1203" target="_blank" rel="noopener noreferrer">Estudio de cohorte en 5205 corredores (BJSM)</a>
+            </td>
+            <td data-label="Comprobación del grupo">
+              <span class="badge badge-ok">✔ Verificado</span><br>
+              El estudio asocia superar en más de un 10 % la distancia de la sesión más larga de los últimos 30 días con un mayor riesgo de lesión por sobreuso (cocientes de riesgo de 1,52 a 2,28 según el tamaño del aumento). Matices: se hizo con corredores en general, no solo con principiantes; mide lesiones de miembros inferiores, no la rodilla en concreto; y no evalúa el entrenamiento de fuerza, así que esa parte de la afirmación no sale del estudio.</td>
+          </tr>
+          <tr>
+            <td data-label="Afirmación de la IA">Conviene alternar días de carrera con descanso, avanzar gradualmente y poder caminar rápido 30 minutos sin molestias ni cojera antes de empezar a trotar (la IA citó ambas guías).</td>
+            <td data-label="Fuente citada">
+              <strong>Ohio State Wexner Medical Center &amp; Oxford University Hospitals (OxSport)</strong><br>
+              <a class="source-link" href="https://wexnermedical.osu.edu/-/media/files/wexnermedical/patient-care/healthcare-services/sports-medicine/education/medical-professionals/other/basic-return-to-running-guideline.pdf" target="_blank" rel="noopener noreferrer">Guía clínica Return to Running (PDF oficial)</a><br>
+              <a class="source-link" href="https://www.ouh.nhs.uk/media/tinj0s3i/86729running.pdf" target="_blank" rel="noopener noreferrer">Return to Running Programme (OxSport, OUH NHS)</a>
+            </td>
+            <td data-label="Comprobación del grupo">
+              <span class="badge badge-ok">✔ Verificado</span><br>
+              Verificado en la guía de Oxford: pide estar sin dolor al caminar rápido 30 minutos antes de empezar, correr en días alternos y bajar un nivel si hay dolor. La guía de Ohio State la citamos para el mismo criterio de caminar 30 minutos sin dolor y avanzar solo si no empeora. Matiz: la IA tolera 2–3/10 de dolor, mientras que otras guías de retorno a la carrera aceptan como máximo 2/10 (por ejemplo <a class="source-link" href="https://tcomn.com/wp-content/uploads/2024/08/Flikkema_A-Return-to-Running-Plan_10-2024.pdf" target="_blank" rel="noopener noreferrer">Flikkema, 2024</a>).</td>
+          </tr>
+          <tr>
+            <td data-label="Afirmación de la IA">Gemini con el prompt débil plantea como objetivo realista completar los 10 km «de forma continua o con pausas mínimas» en 8 semanas desde cero, con 3 días y sesiones de máximo 45 minutos.</td>
+            <td data-label="Fuente citada">
+              <strong>Cálculo fisiológico y de ritmo</strong><br>
+              (Comprobación matemática del grupo)
+            </td>
+            <td data-label="Comprobación del grupo">
+              <span class="badge badge-bad">✘ Incompatibilidad física</span><br>
+              Correr 10 km en ≤45 min exige un ritmo de <strong>4:30 min/km</strong> (13,3 km/h), inviable para un principiante de 54 años (IMC 35,2 kg/m²). La propia IA se contradice en una nota (a 6:30–7:00 min/km son 65–70 min), Gemini con el prompt 4 admite 65–80 min y ChatGPT lo desaconseja y lo aplaza a la semana 17 o más tarde. Para mantener la seguridad, lo prudente es recortar la meta a 6–7 km en 45 min o ampliar el plazo. La incompatibilidad nace de las condiciones de nuestro prompt.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. CONCLUSIÓN -->
+  <section id="conclusion">
+    <h2>4. Conclusión</h2>
+    <div class="conclusion-box" id="concl"></div>
+    <span class="word-counter" id="wc"></span>
+  </section>
+
+</main>
+
+<footer>
+  Trabajo de Félix, David y Aron · Práctica 13 · Comparativa de Ingeniería de Prompts
+</footer>
+
+<script>
+var CRITERIOS = [
+  "Adaptada a nuestros datos",
+  "Cumple las restricciones",
+  "Formato pedido",
+  "Cifras coherentes"
+];
+
+var NOTAS = [
+  {id: "resp1", r: "Prompt débil (Gemini)", n: [1, 2, 1, 2], total: "6 / 20"},
+  {id: "resp2", r: "Estructurado (Gemini)", n: [4, 5, 5, 3], total: "17 / 20"},
+  {id: "resp3", r: "Meta-prompt (Gemini)", n: [5, 5, 5, 4], total: "19 / 20"},
+  {id: "resp4", r: "Meta-prompt (ChatGPT-6-Luna)", n: [5, 5, 4, 5], total: "19 / 20"}
+];
+
+var CONCLUSION = "Según nuestra tabla, la calidad mejora mucho al pasar del prompt débil (6 de 20) al estructurado (17) y alcanza su máximo con el meta-prompt: 19 de 20 tanto en Gemini como en ChatGPT-6-Luna. Sin contexto personal el plan era genérico y tenía errores de cálculo; con peso, edad, lesión de rodilla, horario y descanso, ambos modelos adaptaron formato y cargas. La meta fue el punto crítico: completar 10 km en 45 minutos exige 4:30 min/km, inviable para un principiante de 90 kg con lesión previa. Gemini lo avisó en notas y ChatGPT recomendó usar las 8 semanas como primera fase, dejando los 10 km para la semana 17 o más tarde. Esa tensión venía de nuestras propias condiciones. El meta-prompt multiplica la personalización y la seguridad, pero la verificación humana y sanitaria sigue siendo imprescindible.";
+
+(function () {
+  var t = document.getElementById("tbl");
+  var h = "<thead><tr><th>Respuesta</th>";
+  CRITERIOS.forEach(function (c) { h += "<th class='num'>" + c + "</th>"; });
+  h += "<th class='num'>Total</th></tr></thead><tbody>";
+
+  NOTAS.forEach(function (f) {
+    h += "<tr><td data-label='Respuesta'><a class='row-link' href='#" + f.id + "'><strong>" + f.r + "</strong></a></td>";
+    CRITERIOS.forEach(function (c, i) {
+      h += "<td class='num score-row' data-label='" + c + "'><span>" + f.n[i] + "</span></td>";
+    });
+    h += "<td class='num total-cell score-row' data-label='Total'><span>" + f.total + "</span></td></tr>";
+  });
+  t.innerHTML = h + "</tbody>";
+
+  document.querySelectorAll(".score-pill").forEach(function (p) {
+    var f = NOTAS[parseInt(p.getAttribute("data-score"), 10)];
+    if (f) p.textContent = "Puntuación: " + f.total;
+  });
+
+  var c = document.getElementById("concl");
+  var w = document.getElementById("wc");
+  var words = CONCLUSION.trim().split(/\s+/).length;
+  c.textContent = CONCLUSION;
+  w.textContent = "Extensión: " + words + " / 150 palabras";
+
+  var btn = document.getElementById("themeToggle");
+  function isDarkNow() {
+    var current = document.documentElement.getAttribute("data-theme");
+    return current === "dark" || (!current && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function updateBtnLabel() {
+    btn.textContent = isDarkNow() ? "☀️ Modo claro" : "🌙 Modo oscuro";
+  }
+  updateBtnLabel();
+  btn.addEventListener("click", function () {
+    document.documentElement.setAttribute("data-theme", isDarkNow() ? "light" : "dark");
+    updateBtnLabel();
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var target = document.getElementById(b.getAttribute("data-copy"));
+      if (!target || !navigator.clipboard) return;
+      navigator.clipboard.writeText(target.innerText).then(function () {
+        var orig = b.textContent;
+        b.textContent = "✔ Copiado";
+        setTimeout(function () { b.textContent = orig; }, 1600);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
